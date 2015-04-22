@@ -20,7 +20,7 @@
   * send data to GPU if necessary
   * convert 2bit series data to floats
 ​4. SWARM time-domain block (2 bands)
-  * accept 39 contiguous snapshots of SWARM data
+  * accept 39 contiguous snapshots of SWARM data, may need to have 39 consecutive snapshots in one queue object unless we can temporarily lock other threads from reading
   * inverse transform snapshots to time domain (preallocate memory and fill continuous timeseries)
 5. SWARM patching and resampling block (1 band)
   * accept two SWARM timeseries (39 snapshots) corresponding to the 2 bands
