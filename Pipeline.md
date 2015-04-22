@@ -8,15 +8,17 @@
   * accept VDIF packets on network or on disk
   * interpret header sanity
   * serve sanitized packet data to next block in memory
+  * or direct DMA to GPU memory
 2. SWARM data read and realignment (2 bands)
   * grab VDIF packets
   * unwrap B-frames (128 snapshots each)
   * keep FIFO of swarm snapshots
   * re-align SWARM data, zero bad data
   * serve sanitized SWARM snapshots
+  * if done on GPU memory, will need to implement circular buffer for stream processing
 3. Dequantizer (2 bands)
   * send data to GPU if necessary
-  * convert 2bit data to floats
+  * convert 2bit series data to floats
 ​4. SWARM time-domain block (2 bands)
   * accept 39 contiguous snapshots of SWARM data
   * inverse transform snapshots to time domain (preallocate memory and fill continuous timeseries)
