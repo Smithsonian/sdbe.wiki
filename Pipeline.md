@@ -35,3 +35,9 @@
 8. VDIF writer
   * send the VDIF packets over network or to disk
 
+##General Moudule Framework
+1. Modules will represent a continuously running function that will loop over input data, and produce processed output that can be picked up by another task
+2. Python Queue.Queue can be used for thread-safe object passing between module tasks, will need to use shared memory if using multiprocessing module
+3. Input and Output can be buffered Queue(maxsize=N) to provide smooth pipelining
+4. Multiple threads can be created for slower independent tasks to parallelize, the Queue will be thread-safe.
+5. Pipe or collections.deque can be investigated for speed
