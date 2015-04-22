@@ -2,8 +2,7 @@
 
 [Link to live spreadsheet with detailed timing info.](https://docs.google.com/spreadsheets/d/1Sylv9HWEk9hv63YKeigp4-_s0OdVDldu8buUMrx2vBM/edit?usp=sharing "SWARM Preprocessing")
 
-![](https://drive.google.com/a/cfa.harvard.edu/file/d/0B3A1_JwwxwJaZGVxWmZZUm1hakk/view?usp=sharing)
-
+![](http://i172.photobucket.com/albums/w36/krosenf/swarm_flowchart_zpsupsmn7im.png)
 ##Modules
 1. VDIF packet processing (2 bands)
   * accept VDIF packets on network or on disk
