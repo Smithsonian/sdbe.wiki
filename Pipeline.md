@@ -1,0 +1,36 @@
+
+
+[Link to live spreadsheet with detailed timing info.](https://docs.google.com/spreadsheets/d/1Sylv9HWEk9hv63YKeigp4-_s0OdVDldu8buUMrx2vBM/edit?usp=sharing "SWARM Preprocessing")
+
+![](https://drive.google.com/a/cfa.harvard.edu/file/d/0B3A1_JwwxwJaZGVxWmZZUm1hakk/view?usp=sharing)
+
+##Modules
+1. VDIF packet processing (2 bands)
+  * accept VDIF packets on network or on disk
+  * interpret header sanity
+  * serve sanitized packet data to next block in memory
+2. SWARM data read and realignment (2 bands)
+  * grab VDIF packets
+  * unwrap B-frames (128 snapshots each)
+  * keep FIFO of swarm snapshots
+  * re-align SWARM data, zero bad data
+  * serve sanitized SWARM snapshots
+3. Dequantizer (2 bands)
+  * send data to GPU if necessary
+  * convert 2bit data to floats
+​4. SWARM time-domain block (2 bands)
+  * accept 39 contiguous snapshots of SWARM data
+  * inverse transform snapshots to time domain (preallocate memory and fill continuous timeseries)
+5. SWARM patching and resampling block (1 band)
+  * accept two SWARM timeseries (39 snapshots) corresponding to the 2 bands
+  * forward FFT both timeseries to frequency domain (1/512 MHz resolution)
+  * stitch together both frequency series (correct for any phase offset/slopes, weighted average in overlap band, ..)
+  * inverse FFT desired R2DBE 2048 MHz passband
+6. Requantizer (1 band)
+  * convert floats to 2bit data, including re-thresholding if not already corrected for
+  * grab back from GPU if necessary
+7. VLBI packetizer
+  * package 2048 bandwidth data into VDIF packets, with valid header information
+8. VDIF writer
+  * send the VDIF packets over network or to disk
+
