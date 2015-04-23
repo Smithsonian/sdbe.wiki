@@ -1,4 +1,8 @@
 #Log
+* 4/23/15: FFTW
+  * installed FFTW [yum install fftw.x86_64 fftw-devel.x86_64]
+  * set python 2.7.9 as default for root [pyenv local 2.7.9]
+  * installed pyFFTW (pip for 2.7.9) [pip install pyFFTW3]
 * 4/16/15: Removed factory installed cuda toolkit (v6.5) and upgraded to v7.0 using `yum`.
   * Updated `PATH` and `LD_LIBRARY_PATH` set `in /etc/profile.d/cuda.*` to include `/usr/local/cuda-7.0`. The RPM was broken (nvidia_uvm module was not installed), after install the [bugfix](https://devtalk.nvidia.com/default/topic/820564/cuda-7-rpm-for-centos7-rhel7-appears-to-be-broken-nvidia-uvm-kmod-fails/) is:
 ```
