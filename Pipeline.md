@@ -40,3 +40,11 @@
 3. Input and Output can be buffered Queue(maxsize=N) to provide smooth pipelining
 4. Multiple threads can be created for slower independent tasks to parallelize, the Queue will be thread-safe.
 5. Pipe or collections.deque can be investigated for speed
+
+One possible general structure for a single task is shown below. This just shows some task in the middle and data moving to and from the GPU at the end-points are not shown.
+![](https://github.com/sma-wideband/sdbe/blob/master/wiki/images/atomic_task.png)
+* $P_i$ is a Python Thread that handles the $i$th task $T_i$
+* $Q_n$ is a Python Queue in which each element encapsulates a batch ready for processing by a particular task.
+* $D_n$ is some statically allocated memory buffer on the GPU which hosts the output of one task / input for the next task.
+* $K_i$ is the GPU kernel performing task $T_i$.
+* $C_i$ serves as an interface between the parent thread and its child GPU kernel.
