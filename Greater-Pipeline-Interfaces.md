@@ -9,4 +9,4 @@ Mk6-4016 (with old data) --> Arista --> hamster --> Arista --> Mark6-4015 (new d
 
 40 GbE breakout cables ("quadripus" cables) could also be used to connect hamster directly to the Mark6s, but we may prefer to use the Arista at some point to monitor and debug network issues.
 
-The [input interface](https://github.com/sma-wideband/sdbe/wiki/Input-Interface) and the output interface are discussed in more detail in their respective pages.
+The [input interface](https://github.com/sma-wideband/sdbe/wiki/Input-Interface) and the [output interface](https://github.com/sma-wideband/sdbe/wiki/Output-Interface) are discussed in more detail in their respective pages.
