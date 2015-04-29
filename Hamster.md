@@ -1,4 +1,9 @@
 #Log
+* 4/29/15: NFS
+  * NFS server on Mark6-4016: root@Mark6-4016:~# apt-get install nfs-kernel-server nfs-common
+  * NFS client tools on hamster: yum install nfs-utils nfs-utils-lib
+  * update /etc/exports on mark6-4016, restart nfsd
+  * mount on hamster: mount mark6-4016:/home/oper /mnt/oper
 * 4/23/15: FFTW
   * installed FFTW [yum install fftw.x86_64 fftw-devel.x86_64]
   * set python 2.7.9 as default for root [pyenv local 2.7.9]
