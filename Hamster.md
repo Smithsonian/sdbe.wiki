@@ -1,3 +1,7 @@
+# Specifications
+* 2 x [Xeon E5-2620v3 processors](http://ark.intel.com/products/83352/Intel-Xeon-Processor-E5-2620-v3-15M-Cache-2_40-GHz) (more detailed spec sheet [here](http://www.cpu-world.com/CPUs/Xeon/Intel-Xeon%20E5-2620%20v3.html))
+* 4 x [GTX 980 GPUs](http://devblogs.nvidia.com/parallelforall/maxwell-most-advanced-cuda-gpu-ever-made/)
+
 #Log
 * 4/29/15: NFS
   * NFS server on Mark6-4016: root@Mark6-4016:~# apt-get install nfs-kernel-server nfs-common
