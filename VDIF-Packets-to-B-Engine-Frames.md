@@ -20,7 +20,7 @@ Benchmark runs were performed to time the total execution on the GPU, which incl
 1. `vdif_to_beng`
 2. `cufftExecC2R`
 
-The input data used in the benchmark corresponds to four B-engine frames (6.722 ms), and computation was done on a single GT 740. The execution time (in milliseconds) is shown for various configurations below.
+The input data used in the benchmark corresponds to four B-engine frames (6.722 ms), and computation was done on a single GT 740. The execution time (in milliseconds) is shown for various configurations below. Division of work over (_x_,_y_) only affects the execution time of `vdif_to_beng`, since `cufftExecC2R` depends on an FFT plan created by the CUFFT library and (in [reader.cu](https://github.com/sma-wideband/sdbe/blob/master/software/prototyping/cuda/reader.cu)) we have no control over the division of work for the inverse FFT calculation. However, the choice between frequency-major and time-major order does affect both `vdif_to_beng` and `cufftExecC2R`. In general (and in the best cases) frequency-major order produces roughly 3x speed-up of `cufftExecC2R` (relative to time-major order), whereas time-major order produces roughly 4x speed-up of `vdif_to_beng` (relative to frequency-major order).
 
 B-engine data is frequency-major order:
 ![B-engine data is frequency-major order](https://github.com/sma-wideband/sdbe/blob/master/wiki/images/reader_b064_adj-chan_total.png)
