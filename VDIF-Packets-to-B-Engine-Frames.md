@@ -22,5 +22,7 @@ Benchmark runs were performed to time the total execution on the GPU, which incl
 
 The input data used in the benchmark corresponds to four B-engine frames (6.722 ms), and computation was done on a single GT 740. The execution time (in milliseconds) is shown for various configurations below.
 
+B-engine data is frequency-major order:
 ![B-engine data is frequency-major order](https://github.com/sma-wideband/sdbe/blob/master/wiki/images/reader_b064_adj-chan_total.png)
+B-engine data is time-major order
 ![B-engine data is time-major order](https://github.com/sma-wideband/sdbe/blob/master/wiki/images/reader_b064_adj-snap_total.png)
