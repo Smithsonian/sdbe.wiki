@@ -3,6 +3,7 @@
 * 4 x [GTX 980 GPUs](http://devblogs.nvidia.com/parallelforall/maxwell-most-advanced-cuda-gpu-ever-made/)
 
 #Log
+* 6/18/15: NFS mount for pulsar scans /mnt/disks/1/0/completed /mnt/completed
 * 6/15/15: notebook version of ipython installed: pip install ipython[notebook]
 * 4/29/15: NFS
   * NFS server on Mark6-4016: root@Mark6-4016:~# apt-get install nfs-kernel-server nfs-common
