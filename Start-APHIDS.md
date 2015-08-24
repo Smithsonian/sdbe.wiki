@@ -1,6 +1,6 @@
 The APHIDS code is in `sdbe/software/aphids` subdirectory.
 
 To run APHIDS on hamster:
-  1. Ensure that the source code in `sgcomm` is available.
+  1. Ensure that the source code in `sdbe/software/sgcomm` subdirectory is available.
   2. In the `aphids` subdirectory, run `make clean all` to compile APHIDS. Ensure that the location of the `sgcomm` source code is added to the include path for compilation of net-threads (using the `-I` option for `gcc`).
   3. Run `./aphids_start.py -i <ID> --in-type net --inout-type gpu --out-type net`. `<ID>` is the identifier for the current APHIDS instance.
