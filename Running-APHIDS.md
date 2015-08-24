@@ -1,4 +1,4 @@
 To run APHIDS:
-  1. [Run VDIF receiver](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-receiver) on output (write-to) Mark6
-  2. [Run APHIDS](https://github.com/sma-wideband/sdbe/wiki/Start-APHIDS)
-  3. [Run VDIF sender](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-sender) on input (read-from) Mark6
+  1. [Run VDIF receiver](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-receiver) on output (write-to) Mark6 and wait until it opens a socket to receive packets. Make sure to run two instances, one for each SWARM band; each instance should write to a different set of disk modules, and each instance uses its own IP address and port.
+  2. [Run APHIDS](https://github.com/sma-wideband/sdbe/wiki/Start-APHIDS) as soon as the VDIF receivers are ready to receive packets. Currently the configuration is compiled into the code so that the VDIF sender/receiver should be run with the corresponding settings (e.g. correct network sockets). Wait until the vdif_in_net_thread has started, at which point a socket has been opened to receive packets from the VDIF sender.
+  3. [Run VDIF sender](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-sender) on input (read-from) Mark6 as soon as APHIDS is ready to receive packets. Only a single instance of the VDIF sender needs to run, and its configuration should be done according to that of the APHIDS instance.
