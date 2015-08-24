@@ -16,4 +16,4 @@
 5. [Running APHIDS](https://github.com/sma-wideband/sdbe/wiki/Running-APHIDS)
   1. [Start VDIF receiver](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-receiver)
   2. [Start APHIDS](https://github.com/sma-wideband/sdbe/wiki/Start-APHIDS)
-  2. [Start VDIF receiver](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-sender
+  2. [Start VDIF receiver](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-sender)
