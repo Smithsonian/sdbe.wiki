@@ -1,14 +1,23 @@
-To run APHIDS using automation scripts:
-  1. Setup:
-    1. Startup scripts need to be run on all three machines: ctrl_rx.py (requires sgrx on path) on writing Mark6, ctrl_tx.py (requires sgtx on path) on reading Mark6, and ctrl_aphids.py (requires aphids_start.py on path) on hamster; all three scripts also require ctrl_shared.py on path.
-    2. Startup scripts use the redis server on hamster for communication, and assumes connecting to default address:port (localhost:6379) on each machine connects to that server. This is achieved by forwarding the default server address on each machine to that of the actual server on hamster.
-  2. Running:
-    1. Run `ctrl_rx.py` in python on writing Mark6.
-    2. Run `ctrl_aphids.py` in python on hamster.
-    3. Run `ctrl_tx.py filter1 filter? filter*` on reading Mark6. The optional filter arguments limits the scan names to be processed to the union of those that match searches similar to `ls /mnt/disks/1/0/swarm/<filterx>` done for each filter argument.
-    4. If the scripts were run interactively, exit each python shell before restarting.
+**Note:** "hamster" in the following means whatever GPU server is used to run APHIDS
+# Running APHIDS using automation scripts
+## Setup / requirements
+1. Make sure a redis server is running on hamster
+2. The default redis port `6379` for `localhost` on each Mark6 should be forwarded to the redis port on hamster (e.g. on each Mark6 do something like `ssh -N -L 6379:localhost:6379 <user>@hamster`, enter password and then let process continue in background)
+3. Python on Mark6 should be able to import the `redis` module (e.g. add location of local redis-py build to `PYTHONPATH`)
+4. `sgtx` and `sgrx` should be on the `PATH` on the Mark6s (e.g. `export PATH=/<path>/<to>/<sgcomm>/<build>:$PATH`)
+5. The library `libscatgat.so` should be accessible at run-time on Mark6s (e.g. as root, copy it from scatter-gather build to `/usr/local/lib` and then run `ldconfig`)
+6. The location of the script `aphids_start.py` should be on the `PATH` on hamster (e.g. `export PATH=/<path>/<to>/<aphids>:$PATH`)
+7. The library `aphids.so` should be accessible at run-time on hamster (e.g. as root, copy it from aphids build to `/usr/local/lib` and then run `ldconfig')
+8. Disks with raw SDBE data should be loaded and mounted on the transmitting Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
+9. Writeable disks should be loaded and mounted on the receiving Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
+## Running
+1. Run `ctrl_rx.py` in python on writing Mark6.
+2. Run `ctrl_aphids.py` in python on hamster.
+3. Run `ctrl_tx.py filter1 filter? filter*` on reading Mark6. The optional filter arguments limits the scan names to be processed to the union of those that match searches similar to `ls /mnt/disks/1/0/data/<filterx>` done for each filter argument.
+4. If the scripts were run interactively, exit each python shell before restarting.
 
-To run APHIDS manually:
-  1. [Run VDIF receiver](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-receiver) on output (write-to) Mark6 and wait until it opens a socket to receive packets. Make sure to run two instances, one for each SWARM band; each instance should write to a different set of disk modules, and each instance uses its own IP address and port.
-  2. [Run APHIDS](https://github.com/sma-wideband/sdbe/wiki/Start-APHIDS) as soon as the VDIF receivers are ready to receive packets. Currently the configuration is compiled into the code so that the VDIF sender/receiver should be run with the corresponding settings (e.g. correct network sockets). Wait until the vdif_in_net_thread has started, at which point a socket has been opened to receive packets from the VDIF sender.
-  3. [Run VDIF sender](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-sender) on input (read-from) Mark6 as soon as APHIDS is ready to receive packets. Only a single instance of the VDIF sender needs to run, and its configuration should be done according to that of the APHIDS instance.
+# Running APHIDS manually
+**Note:** This is generally not recommended, but if you have to, then the following should process a single scan.
+1. [Run VDIF receiver](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-receiver) on output (write-to) Mark6 and wait until it opens a socket to receive packets. Make sure to run two instances, one for each SWARM band; each instance should write to a different set of disk modules, and each instance uses its own IP address and port.
+2. [Run APHIDS](https://github.com/sma-wideband/sdbe/wiki/Start-APHIDS) as soon as the VDIF receivers are ready to receive packets. Currently the configuration is compiled into the code so that the VDIF sender/receiver should be run with the corresponding settings (e.g. correct network sockets). Wait until the vdif_in_net_thread has started, at which point a socket has been opened to receive packets from the VDIF sender.
+3. [Run VDIF sender](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-sender) on input (read-from) Mark6 as soon as APHIDS is ready to receive packets. Only a single instance of the VDIF sender needs to run, and its configuration should be done according to that of the APHIDS instance.
