@@ -13,10 +13,10 @@
 ## Running
 1. Run `ctrl_rx.py` in python on writing Mark6.
 2. Run `ctrl_aphids.py -s <station-code> -q <quad> -b <sideband> -f <rx-band>` in python on hamster. The command-line arguments that set the quadrant, sideband and frequency band of the observation map to a combination of VDIF header data and frequency trimming in the pre-procesing.
-  1. `<station-code>` is the two-letter VDIF station code for the SMA. As of April 2018 this is "Sw".
-  2. `<quad>` is the SWARM quadrant number, counting from zero, where the data came. Valid values are integers in the range [0,2]. Default is 1.
-  3. `<sideband>` indicates the receiver sideband, either "USB" or "LSB". Default is "USB".
-  4. `<rx-band>` indicates the frequency band of the observation, either 230 or 345. Default is 230.
+   1. `<station-code>` is the two-letter VDIF station code for the SMA. As of April 2018 this is "Sw".
+   2. `<quad>` is the SWARM quadrant number, counting from zero, where the data came. Valid values are integers in the range [0,2]. Default is 1.
+   3. `<sideband>` indicates the receiver sideband, either "USB" or "LSB". Default is "USB".
+   4. `<rx-band>` indicates the frequency band of the observation, either 230 or 345. Default is 230.
 3. Run `ctrl_tx.py filter1 filter? filter*` on reading Mark6. The optional filter arguments limits the scan names to be processed to the union of those that match searches similar to `ls /mnt/disks/1/0/data/<filterx>` done for each filter argument.
 4. If the scripts were run interactively, exit each python shell before restarting.
 
