@@ -80,4 +80,6 @@ Each of the processes that form part of the pre-processing pipeline produces ext
  - the `<process>` is `tx` for the transmitter, `aphids` for the GPU process, and `rx` for the receiver
  - for `tx` and `aphids` processes `<stream>` is empty, for `rx` it differentiates between the process used to record data onto modules 1 & 2 (`0`) and that for modules 3 & 4 (`1`)
 
-Usually it is not necessary to look at these logs, but in case something goes wrong, consulting them is among the first debugging steps. Note that the logs are overwritten for each scan processed that has the same source filename, i.e. repeating processing for a scan of a given name name in one band will erase the log for the same scan already processed in a different band. **Backup the logs between switching bands.**
+Usually it is not necessary to look at these logs, but in case something goes wrong, consulting them is among the first debugging steps. Note that the logs are overwritten for each scan processed that has the same source filename, i.e. repeating processing for a scan of a given name name in one band will erase the log for the same scan already processed in a different band.
+
+**Backup the logs between switching bands.**
