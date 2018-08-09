@@ -10,4 +10,4 @@
    1. [Start VDIF receiver](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-receiver)
    1. [Start APHIDS](https://github.com/sma-wideband/sdbe/wiki/Start-APHIDS)
    2. [Start VDIF sender](https://github.com/sma-wideband/sdbe/wiki/Start-VDIF-sender)
-6. Data verification
+6. [Data verification](https://github.com/sma-wideband/sdbe/wiki/Data-Verification)
