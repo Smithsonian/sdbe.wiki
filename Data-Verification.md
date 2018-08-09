@@ -73,3 +73,11 @@ Some steps are required before this check can be performed.
       2. Timestamp for end of scan
       3. Clock offset in microseconds
 4. Repeat the call to `batch_verify.sh` with arguments that match the next batch to be checked (e.g. next schedule file for the same band, or start from first schedule in next band).
+
+# General
+Each of the processes that form part of the pre-processing pipeline produces extensive logs. They are created in the directory where `ctrl_<process>.py` is called from, and their basenames are `std(out|err).log_<process><stream>.<input-vdif-basename>`:
+ - `stdout` / `stderr` are written to separate files, typically the `stderr` should be empty, though for `ctrl_aphids.py` there are a couple of lines **sometimes** but not often
+ - the `<process>` is `tx` for the transmitter, `aphids` for the GPU process, and `rx` for the receiver
+ - for `tx` and `aphids` processes `<stream>` is empty, for `rx` it differentiates between the process used to record data onto modules 1 & 2 (`0`) and that for modules 3 & 4 (`1`)
+
+Usually it is not necessary to look at these logs, but in case something goes wrong, consulting them is among the first debugging steps. Note that the logs are overwritten for each scan processed that has the same source filename, i.e. repeating processing for a scan of a given name name in one band will erase the log for the same scan already processed in a different band. **Backup the logs between switching bands.**
