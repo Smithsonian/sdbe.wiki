@@ -7,11 +7,10 @@ There are a few checks that can be done on the raw scatter-gather files using th
 This check ensures that the VDIF header fields are populated correctly for the given dataset.
 
 ### When
-Do this check everytime a new batch of scans are set to be processed, i.e. each time `ctrl_aphids.py` is called.
+Do this check everytime a new batch of scans are set to be processed, i.e. each time `ctrl_aphids.py` is called. The check can only be done on a complete scan output, so you will need to wait until the first scan in the batch has finished processing. Checking the only the first scan in the batch is sufficient, since the same header field values are applied per batch.
 
 ### How
 Using `scan_check` and parsing the output takes some practice, although a good understanding of the VDIF format goes a long way to make sense of it all.
-1. Wait for the first scan in the batch to finish processing.
 2. Call `scan_check -v /mnt/disks/1/0/data/<exp>_<station>_<scan>.vdif` using the experiment and scan name for the first processed scan in the batch, and of course the applicable station code.
    1. Check that the station code is what you expect. Look for the line that starts with the `:sg:` tag, and on that line something similar to `20|8|0:8224| SSw 0#`. The fields that precede each of the pipes are related to the scatter-gather format, after that appears `S<station-code>`.
    2. Also useful to check whether the rest of the output makes sense, for example:
