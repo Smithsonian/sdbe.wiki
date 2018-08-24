@@ -11,13 +11,13 @@
 8. Disks with raw SDBE data should be loaded and mounted on the transmitting Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
 9. Writeable disks should be loaded and mounted on the receiving Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
 ## Running
-1. Run `python ctrl_rx.py` on writing Mark6.
+1. Run `python ctrl_rx.py` on writing Mark6, that is, the Mark6 with empty disks where the preprocessed data will be written.
 2. Run `python ctrl_aphids.py -s <station-code> -q <quad> -b <sideband> -f <rx-band>` on hamster. The command-line arguments that set the quadrant, sideband and frequency band of the observation map to a combination of VDIF header data and frequency trimming in the pre-procesing.
    1. `<station-code>` is the two-letter VDIF station code for the SMA. As of April 2018 this is "Sw".
    2. `<quad>` is the SWARM quadrant number, counting from zero, where the data came. Valid values are integers in the range [0,2]. Default is 1.
    3. `<sideband>` indicates the receiver sideband, either "USB" or "LSB". Default is "USB".
    4. `<rx-band>` indicates the frequency band of the observation, either 230 or 345. Default is 230.
-3. Run `python ctrl_tx.py filter1 filter? filter*` on reading Mark6. The optional filter arguments limits the scan names to be processed to the union of those that match searches similar to `ls /mnt/disks/1/0/data/<filterx>` done for each filter argument.
+3. Run `python ctrl_tx.py filter1 filter? filter*` on reading Mark6, that is, the Mark6 with disks that have the raw data recorded during the observation. The optional filter arguments limits the scan names to be processed to the union of those that match searches similar to `ls /mnt/disks/1/0/data/<filterx>` done for each filter argument.
 4. If the scripts were run interactively, exit each python shell before restarting.
 
 # Running APHIDS manually
