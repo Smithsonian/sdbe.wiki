@@ -19,6 +19,12 @@
    4. `<rx-band>` indicates the frequency band of the observation, either 230 or 345. Default is 230.
 3. Run `python ctrl_tx.py filter1 filter? filter*` on reading Mark6, that is, the Mark6 with disks that have the raw data recorded during the observation. The optional filter arguments limits the scan names to be processed to the union of those that match searches similar to `ls /mnt/disks/1/0/data/<filterx>` done for each filter argument.
 4. If the scripts were run interactively, exit each python shell before restarting.
+# Restarting a Frozen Conversion
+If a conversion freezes,
+1. Stop, in order, the ctrl_tx.py, ctrl_aphids.py, and ctrl_rx.py processes on the respective machines.
+2. Stop the sgtx process on the transmitting Mark-6.
+3. Stop the hashpipe instance hamster.  It can be found by <ps aux|grep aphids>.
+4. Return to Step 1 in the 'Running' section above.
 
 # Running APHIDS manually
 **Note:** This is generally not recommended, but if you have to, then the following should process a single scan.
