@@ -21,9 +21,9 @@
 4. If the scripts were run interactively, exit each python shell before restarting.
 # Restarting a Frozen Conversion
 If a conversion freezes,
-1. Stop, in order, the ctrl_tx.py, ctrl_aphids.py, and ctrl_rx.py processes on the respective machines.
+1. Stop, in order, the `ctrl_tx.py`, `ctrl_aphids.py`, and `ctrl_rx.py` processes on the respective machines.
 2. Stop the sgtx process on the transmitting Mark-6.
-3. Stop the hashpipe instance hamster.  It can be found by <ps aux|grep aphids>.
+3. Stop the Hashpipe instance hamster.  It can be found by `ps aux|grep aphids`.
 4. Return to Step 1 in the 'Running' section above.
 
 # Running APHIDS manually
