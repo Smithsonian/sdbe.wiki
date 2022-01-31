@@ -6,6 +6,7 @@
 redis-cli ping
 PONG
 ```
+The redis server is used by the Mark6's and the GPU-equipped aphids server to coordinate all of the work.
 2. The default redis port `6379` for `localhost` on each Mark6 should be forwarded to the redis port on moosh (e.g. on each Mark6 do something like `ssh -N -L 6379:localhost:6379 <user>@moosh`, enter password and then let process continue in background)
 ```
 ssh -N -L 6379:localhost:6379 <user>@moosh
@@ -60,16 +61,32 @@ grep /mnt/disks /proc/mounts |wc -l  # should be 64
 ```
 ## Running
 1. Run `python ctrl_rx.py` on writing Mark6, that is, the Mark6 with empty disks where the preprocessed data will be written.
+```
+cd /home/oper/ayoung/git/sdbe/software/scripting/
+python ctrl_rx.py
+# logfiles are written into the current directory, once work starts
+```
 2. Run `python ctrl_aphids.py -s <station-code> -q <quad> -b <sideband> -f <rx-band>` on moosh. The command-line arguments that set the quadrant, sideband and frequency band of the observation map to a combination of VDIF header data and frequency trimming in the pre-procesing.
    1. `<station-code>` is the two-letter VDIF station code for the SMA. As of April 2018 this is "Sw".
    2. `<quad>` is the SWARM quadrant number, counting from zero, where the data came. Valid values are integers in the range [0,2]. Default is 1.
    3. `<sideband>` indicates the receiver sideband, either "USB" or "LSB". Default is "USB".
    4. `<rx-band>` indicates the frequency band of the observation, either 230 or 345. Default is 230.
+```
+cd ~/git/sma-wideband/sdbe/software/scripting
+python ctrl_aphids.py -q 1
+# logfiles are written into the current directory, once work starts
+```
 3. Run `python ctrl_tx.py filter1 filter? filter*` on reading Mark6, that is, the Mark6 with disks that have the raw data recorded during the observation. The optional filter arguments limits the scan names to be processed to the union of those that match searches similar to `ls /mnt/disks/1/0/data/<filterx>` done for each filter argument.
-4. If the scripts were run interactively, exit each python shell before restarting.
+```
+cd /home/oper/ayoung/git/sdbe/software/scripting/
+python ctrl_rx.py 'e22j26*'  # this is using a shell glob to get all of the scans on this day in 2022
+# logfiles are written into the current directory
+```
+4. Watch the logfiles
 # Restarting a Frozen Conversion
 If a conversion freezes,
 1. Stop, in order, the `ctrl_tx.py`, `ctrl_aphids.py`, and `ctrl_rx.py` processes on the respective machines.
+1a. After stopping `ctrl_tx.py` the other processes might exit after a few seconds, but these instructions are complete
 2. Stop the sgtx process on the transmitting Mark-6.
 3. Stop the Hashpipe instance moosh.  It can be found by `ps aux|grep aphids`.
 4. Return to Step 1 in the 'Running' section above.
