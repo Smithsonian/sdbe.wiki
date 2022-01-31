@@ -23,7 +23,7 @@ oper@Mark6-4015:~$ echo -e '*1\r\n$4\r\nPING\r\n' | nc localhost 6379
 export PYTHONPATH=/home/oper/ayoung/redis-py/:$PYTHONPATH
 export PATH=/home/oper/ayoung/git/sdbe/software/sgcomm/:$PATH
 # environment variables on moosh
-export PYTHONPATH=/home/alex/redis-py
+export PYTHONPATH=/home/alex/redis-py:$PYTHONPATH
 export PATH=/home/alex/git/sma-wideband/sdbe/software/aphids:$PATH
 ```
 4. `sgtx` and `sgrx` should be on the `PATH` on the Mark6s (e.g. `export PATH=/<path>/<to>/<sgcomm>/<build>:$PATH`)
