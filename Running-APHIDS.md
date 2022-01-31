@@ -86,7 +86,7 @@ python ctrl_rx.py 'e22j26*'  # this is using a shell glob to get all of the scan
 # Restarting a Frozen Conversion
 If a conversion freezes,
 1. Stop, in order, the `ctrl_tx.py`, `ctrl_aphids.py`, and `ctrl_rx.py` processes on the respective machines.
-1a. After stopping `ctrl_tx.py` the other processes might exit after a few seconds, but these instructions are complete
+    After stopping `ctrl_tx.py` the other processes might exit after a few seconds, but these instructions are complete
 2. Stop the sgtx process on the transmitting Mark-6.
 3. Stop the Hashpipe instance moosh.  It can be found by `ps aux|grep aphids`.
 4. Return to Step 1 in the 'Running' section above.
