@@ -2,23 +2,23 @@
 # Running APHIDS using automation scripts
 ## Setup / requirements
 1. Make sure a redis server is running on moosh
-> `redis-cli ping`
-> `PONG`
+    redis-cli ping
+    PONG
 2. The default redis port `6379` for `localhost` on each Mark6 should be forwarded to the redis port on moosh (e.g. on each Mark6 do something like `ssh -N -L 6379:localhost:6379 <user>@moosh`, enter password and then let process continue in background)
-> `ssh -N -L 6379:localhost:6379 <user>@moosh`
-> `^Z`
-> `bg`
-> `# Mark6's don't have redit-cli, but they do have netcat (nc), so here's a test:`
-> `per@Mark6-4015:~$ echo -e '*1\r\n$4\r\nPING\r\n' | nc localhost 6379`
-> `+PONG`
-> `^C`
+    ssh -N -L 6379:localhost:6379 <user>@moosh
+    ^Z
+    bg
+    # Mark6's don't have redit-cli, but they do have netcat (nc), so here's a test:
+    oper@Mark6-4015:~$ echo -e '*1\r\n$4\r\nPING\r\n' | nc localhost 6379
+    +PONG
+    ^C
 3. Python on Mark6 should be able to import the `redis` module (e.g. add location of local redis-py build to `PYTHONPATH`)
-> `# environment variables on the Mark6`
-> `export PYTHONPATH=/home/oper/ayoung/redis-py/:$PYTHONPATH`
-> `export PATH=/home/oper/ayoung/git/sdbe/software/sgcomm/:$PATH`
-> `# environment variables on moosh`
-> `export PYTHONPATH=/home/araymond/Work/git/redis-py`
-> `export PATH=/home/alex/git/sma-wideband/sdbe/software/aphids:$PATH`
+    # environment variables on the Mark6
+    export PYTHONPATH=/home/oper/ayoung/redis-py/:$PYTHONPATH
+    export PATH=/home/oper/ayoung/git/sdbe/software/sgcomm/:$PATH
+    # environment variables on moosh
+    export PYTHONPATH=/home/araymond/Work/git/redis-py
+    export PATH=/home/alex/git/sma-wideband/sdbe/software/aphids:$PATH
 4. `sgtx` and `sgrx` should be on the `PATH` on the Mark6s (e.g. `export PATH=/<path>/<to>/<sgcomm>/<build>:$PATH`)
 5. The library `libscatgat.so` should be accessible at run-time on Mark6s (e.g. as root, copy it from scatter-gather build to `/usr/local/lib` and then run `ldconfig`)
 6. The location of the script `aphids_start.py` should be on the `PATH` on moosh (e.g. `export PATH=/<path>/<to>/<aphids>:$PATH`)
