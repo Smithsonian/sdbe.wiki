@@ -26,11 +26,38 @@ export PYTHONPATH=/home/araymond/Work/git/redis-py
 export PATH=/home/alex/git/sma-wideband/sdbe/software/aphids:$PATH
 ```
 4. `sgtx` and `sgrx` should be on the `PATH` on the Mark6s (e.g. `export PATH=/<path>/<to>/<sgcomm>/<build>:$PATH`)
+```
+# notice that Mark6-4015 only needs sgrx and Mark6-4016 needs sgrx
+which sgtx
+which sgrx
+```
 5. The library `libscatgat.so` should be accessible at run-time on Mark6s (e.g. as root, copy it from scatter-gather build to `/usr/local/lib` and then run `ldconfig`)
+```
+ldd `which sgrx`
+        libscatgat.so => /usr/local/lib/libscatgat.so (0x00007fedeaa56000)
+```
 6. The location of the script `aphids_start.py` should be on the `PATH` on moosh (e.g. `export PATH=/<path>/<to>/<aphids>:$PATH`)
+```
+which aphids_start.py
+```
 7. The library `aphids.so` should be accessible at run-time on moosh (e.g. as root, copy it from aphids build to `/usr/local/lib` and then run `ldconfig')
+```
+# The way this was set up on hamster is that the ctrl_*.py scripts were in this directory, as was the library
+cd /home/alex/git/sma-wideband/sdbe/software/aphids
+ls aphids.so
+# I (greg) am unclear how this is set up on moosh
+# the ctrl_aphics.py script is in sdbe/software/scripting, and not in sdbe/software/aphids where aphids.so is
+```
 8. Disks with raw SDBE data should be loaded and mounted on the transmitting Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
+```
+# on Mark6-4015
+grep /mnt/disks /proc/mounts |wc -l  # should be 64
+```
 9. Writeable disks should be loaded and mounted on the receiving Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
+```
+# on Mark6-4016
+grep /mnt/disks /proc/mounts |wc -l  # should be 64
+```
 ## Running
 1. Run `python ctrl_rx.py` on writing Mark6, that is, the Mark6 with empty disks where the preprocessed data will be written.
 2. Run `python ctrl_aphids.py -s <station-code> -q <quad> -b <sideband> -f <rx-band>` on moosh. The command-line arguments that set the quadrant, sideband and frequency band of the observation map to a combination of VDIF header data and frequency trimming in the pre-procesing.
