@@ -1,18 +1,20 @@
-**Note:** "hamster" in the following means whatever GPU server is used to run APHIDS
+**Note:** "moosh" in the following means whatever GPU server is used to run APHIDS
 # Running APHIDS using automation scripts
 ## Setup / requirements
-1. Make sure a redis server is running on hamster
-2. The default redis port `6379` for `localhost` on each Mark6 should be forwarded to the redis port on hamster (e.g. on each Mark6 do something like `ssh -N -L 6379:localhost:6379 <user>@hamster`, enter password and then let process continue in background)
+1. Make sure a redis server is running on moosh
+> redis-cli ping
+> PONG
+2. The default redis port `6379` for `localhost` on each Mark6 should be forwarded to the redis port on moosh (e.g. on each Mark6 do something like `ssh -N -L 6379:localhost:6379 <user>@moosh`, enter password and then let process continue in background)
 3. Python on Mark6 should be able to import the `redis` module (e.g. add location of local redis-py build to `PYTHONPATH`)
 4. `sgtx` and `sgrx` should be on the `PATH` on the Mark6s (e.g. `export PATH=/<path>/<to>/<sgcomm>/<build>:$PATH`)
 5. The library `libscatgat.so` should be accessible at run-time on Mark6s (e.g. as root, copy it from scatter-gather build to `/usr/local/lib` and then run `ldconfig`)
-6. The location of the script `aphids_start.py` should be on the `PATH` on hamster (e.g. `export PATH=/<path>/<to>/<aphids>:$PATH`)
-7. The library `aphids.so` should be accessible at run-time on hamster (e.g. as root, copy it from aphids build to `/usr/local/lib` and then run `ldconfig')
+6. The location of the script `aphids_start.py` should be on the `PATH` on moosh (e.g. `export PATH=/<path>/<to>/<aphids>:$PATH`)
+7. The library `aphids.so` should be accessible at run-time on moosh (e.g. as root, copy it from aphids build to `/usr/local/lib` and then run `ldconfig')
 8. Disks with raw SDBE data should be loaded and mounted on the transmitting Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
 9. Writeable disks should be loaded and mounted on the receiving Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
 ## Running
 1. Run `python ctrl_rx.py` on writing Mark6, that is, the Mark6 with empty disks where the preprocessed data will be written.
-2. Run `python ctrl_aphids.py -s <station-code> -q <quad> -b <sideband> -f <rx-band>` on hamster. The command-line arguments that set the quadrant, sideband and frequency band of the observation map to a combination of VDIF header data and frequency trimming in the pre-procesing.
+2. Run `python ctrl_aphids.py -s <station-code> -q <quad> -b <sideband> -f <rx-band>` on moosh. The command-line arguments that set the quadrant, sideband and frequency band of the observation map to a combination of VDIF header data and frequency trimming in the pre-procesing.
    1. `<station-code>` is the two-letter VDIF station code for the SMA. As of April 2018 this is "Sw".
    2. `<quad>` is the SWARM quadrant number, counting from zero, where the data came. Valid values are integers in the range [0,2]. Default is 1.
    3. `<sideband>` indicates the receiver sideband, either "USB" or "LSB". Default is "USB".
@@ -23,7 +25,7 @@
 If a conversion freezes,
 1. Stop, in order, the `ctrl_tx.py`, `ctrl_aphids.py`, and `ctrl_rx.py` processes on the respective machines.
 2. Stop the sgtx process on the transmitting Mark-6.
-3. Stop the Hashpipe instance hamster.  It can be found by `ps aux|grep aphids`.
+3. Stop the Hashpipe instance moosh.  It can be found by `ps aux|grep aphids`.
 4. Return to Step 1 in the 'Running' section above.
 
 # Running APHIDS manually
