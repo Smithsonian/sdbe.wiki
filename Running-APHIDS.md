@@ -48,16 +48,19 @@ cd /home/alex/git/sma-wideband/sdbe/software/aphids
 ls aphids.so
 # I (greg) am unclear how this is set up on moosh
 # the ctrl_aphics.py script is in sdbe/software/scripting, and not in sdbe/software/aphids where aphids.so is
+# so here's a guess
+cd /home/alex/git/sma-wideband/sdbe/software/scripting
+cp ../aphids/aphids.so .
 ```
 8. Disks with raw SDBE data should be loaded and mounted on the transmitting Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
 ```
 # on Mark6-4015
-grep /mnt/disks /proc/mounts |wc -l  # should be 64
+grep /mnt/disks /proc/mounts | wc -l  # should be 64
 ```
 9. Writeable disks should be loaded and mounted on the receiving Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
 ```
 # on Mark6-4016
-grep /mnt/disks /proc/mounts |wc -l  # should be 64
+grep /mnt/disks /proc/mounts | wc -l  # should be 64
 ```
 ## Running
 1. Run `python ctrl_rx.py` on writing Mark6, that is, the Mark6 with empty disks where the preprocessed data will be written.
@@ -73,6 +76,7 @@ python ctrl_rx.py
    4. `<rx-band>` indicates the frequency band of the observation, either 230 or 345. Default is 230.
 ```
 cd ~/git/sma-wideband/sdbe/software/scripting
+# the library aphids.so should be here
 python ctrl_aphids.py -q 1
 # logfiles are written into the current directory, once work starts
 ```
