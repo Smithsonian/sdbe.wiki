@@ -52,8 +52,10 @@ vex2xml.py -f e22j26.vex -s Sw
 1. Call `./batch_verify.sh <sched> <station> <scan-name-pattern> work <quad> <sideband> <rxband> <r2dbe-inp> <swarm-inp>` using the name of a single schedule, the two-letter station code for the SMA, and the scan name pattern to match in the processed data files (`*` and `?` wildcards work, e.g. `11?-05*` will match any scans on days 110 through 119 that started between 05h00 and 05h59, provided they were all recorded as part of the schedule given). The other paramters are:
    1. `work` - the subdirectory created during setup.
    2. `<quad>`, `<sideband>` and `<rxband>` - these should match the quadrant, sideband, and observation band given as arguments to `ctrl_aphids.py` when the scans to be checked were pre-processed.
-   3. `<r2dbe-inp>` - the input port on the single-dish ROACH2 that recorded IF in the given quadrant.
-   4. `<swarm-inp>` - the input port on ROACH2s in the SWARM quadrant for the polarization recorded in single-dish mode.
+   3. `<r2dbe-inp>` - the input port on the single-dish ROACH2 that recorded IF in the given quadrant, the default value is 1.
+   4. `<swarm-inp>` - the input port on ROACH2s in the SWARM quadrant for the polarization recorded in single-dish mode, the default value is 1.
+
+
 2. The script will repeat the following steps for each of the matched scans:
    1. Copy a short fragment of processed data in the directory `work/array`. Filenames follow the pattern `<exp>_<station>_<scan>_aphids-(12|34).vdif` where the last two numbers indicate the modules from whence the data was read.
    2. Perform a cross-correlation between the single-dish and processed array data. This is performed within the python script `verify_scan.py`.
