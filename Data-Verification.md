@@ -48,7 +48,7 @@ vex2xml.py -f e22j26.vex -s Sw
 5. Create a subdirectory `work/ref-ant` and copy the single-dish data fragments recorded during the observation into that directory. (This data should be in `~oper/data` on the machine ssiddg.)
 6. If the `user@machine` where the check is done does not have password-less access to `oper@Mark6` then create an SSH key (if it does not exist) and copy it over to the receiving Mark6 using `ssh-copy-id`.
 
-7. If you use `moosh` server with you own account, you may need to change the 87 line of batch_verify.sh file to `for f in `ssh oper@Mark6-4016.cfa.harvard.edu "ls ${SEARCH_STR}"` ; do`, otherwise you cannot login to the Mark6-4016.
+7. If you use `moosh` server with you own account, you may need to change the 87 line of batch_verify.sh file from `ssh ${HOST_SWARM_DATA}` to `ssh oper@Mark6-4016.cfa.harvard.edu`, otherwise you cannot login to the Mark6-4016.
 
 ### Running the test
 1. Call `./batch_verify.sh <sched> <station> <scan-name-pattern> work <quad> <sideband> <rxband> <r2dbe-inp> <swarm-inp>` using the name of a single schedule, the two-letter station code for the SMA, and the scan name pattern to match in the processed data files (`*` and `?` wildcards work, e.g. `11?-05*` will match any scans on days 110 through 119 that started between 05h00 and 05h59, provided they were all recorded as part of the schedule given). The other paramters are:
