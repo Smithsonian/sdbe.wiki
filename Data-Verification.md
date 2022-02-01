@@ -45,7 +45,7 @@ Some steps are required before this check can be performed.
 ```
 vex2xml.py -f e22j26.vex -s Sw
 ```
-5. Create a subdirectory `work/ref-ant` and copy the single-dish data fragments recorded during the observation into that directory.
+5. Create a subdirectory `work/ref-ant` and copy the single-dish data fragments recorded during the observation into that directory. (This data should be in `~oper/data` on the machine ssiddg.)
 6. If the `user@machine` where the check is done does not have password-less access to `oper@Mark6` then create an SSH key (if it does not exist) and copy it over to the receiving Mark6 using `ssh-copy-id`.
 
 ### Running the test
