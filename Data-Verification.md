@@ -62,7 +62,7 @@ vex2xml.py -f e22j26.vex -s Sw
    1. Copy a short fragment of processed data in the directory `work/array`. Filenames follow the pattern `<exp>_<station>_<scan>_aphids-(12|34).vdif` where the last two numbers indicate the modules from whence the data was read.
    2. Perform a cross-correlation between the single-dish and processed array data. This is performed within the python script `verify_scan.py`.
    3. Log the output of the cross-correlation script to the file `work/log/<exp>_<station>_<scan>.log`.
-   4. Write a clock offset entry in `work/delays.csv.rx<rxband>.sb<sideband>.qd<quad>` for the scan, as determined from the cross-correlation.
+   4. Write a clock offset entry in `work/delays.csv.rx<rxband>.sb<sideband>.qd<quad>` for the scan, as determined from the cross-correlation. (These csv files will be used by the correlation center.)
    5. Write a result entry in `work/batch_verify.log`.
 3. Once `batch_verify.sh` has finished processing all scans:
    1. Check `work/batch_verify.log` for the outcome of scans processed in this batch. For each batch a timestamp is inserted in this file, followed by the outcomes of scans processed in the batch, each one on a seperate line. The possible outcomes are:
@@ -73,12 +73,12 @@ vex2xml.py -f e22j26.vex -s Sw
       1. Expect a reported SNR of above around 50.
       2. Expect a reported cross-correlation peak above around 0.1.
       3. The cross-correlation peak should typically be within window -1, 0, or 1.
-      4. The APHIDS clock early should be reported.
    3. If there are any `FAILURE` or `ERROR` scans, investigate.
    4. Check the delays file for any outlier entries. The file has three columns:
       1. Timestamp for start of scan
       2. Timestamp for end of scan
       3. Clock offset in microseconds
+      4. These delays csv files should be sent to the correlation center.
 4. Repeat the call to `batch_verify.sh` with arguments that match the next batch to be checked (e.g. next schedule file for the same band, or start from first schedule in next band).
 
 # General
