@@ -28,7 +28,7 @@ export PATH=/home/alex/git/sma-wideband/sdbe/software/aphids:$PATH
 ```
 4. `sgtx` and `sgrx` should be on the `PATH` on the Mark6s (e.g. `export PATH=/<path>/<to>/<sgcomm>/<build>:$PATH`)
 ```
-# notice that Mark6-4015 only needs sgrx and Mark6-4016 needs sgrx
+# notice that Mark6-4015 (data reading server) only needs sgtx and Mark6-4016 (data writing server) needs sgrx
 which sgtx
 which sgrx
 ```
