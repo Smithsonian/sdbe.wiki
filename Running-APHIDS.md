@@ -3,9 +3,7 @@
 ## Setup / requirements
 
 
-1. Use command of `ps aux | grep sg` to check whether there are data reading or writing processes running on both Mark6s, and if so, close these processes.
-
-Similarly, use command of `ps aux | grep aphids` to check whether there're aphids processes running on the moosh server, and if so, close them.
+1. Use command of `ps aux | grep sg` to check whether there are data reading or writing processes running on both Mark6s, and if so, close these processes. Similarly, use command of `ps aux | grep aphids` to check whether there're aphids processes running on the moosh server, and if so, close them.
 
 2. Make sure a redis server is running on moosh
 ```
