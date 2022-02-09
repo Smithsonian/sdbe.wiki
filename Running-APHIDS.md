@@ -17,7 +17,7 @@ oper@Mark6-4015:~$ echo -e '*1\r\n$4\r\nPING\r\n' | nc localhost 6379
 +PONG
 ^C
 ```
-3. Python on Mark6 should be able to import the `redis` module (e.g. add location of local redis-py build to `PYTHONPATH`)
+3. Python on Mark6 (with root account) should be able to import the `redis` module (e.g. add location of local redis-py build to `PYTHONPATH`)
 ```
 # environment variables on the Mark6
 export PYTHONPATH=/home/oper/ayoung/redis-py/:$PYTHONPATH
