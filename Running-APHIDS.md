@@ -1,13 +1,20 @@
 **Note:** "moosh" in the following means whatever GPU server is used to run APHIDS
 # Running APHIDS using automation scripts
 ## Setup / requirements
-1. Make sure a redis server is running on moosh
+
+
+1. Use command of `ps aux | grep sg` to check whether there are data reading or writing processes running on both Mark6s, and if so, close these processes.
+
+Similarly, use command of `ps aux | grep aphids` to check whether there're aphids processes running on the moosh server, and if so, close them.
+
+2. Make sure a redis server is running on moosh
 ```
 redis-cli ping
 PONG
 ```
 The redis server is used by the Mark6's and the GPU-equipped aphids server to coordinate all of the work.
-2. The default redis port `6379` for `localhost` on each Mark6 should be forwarded to the redis port on moosh (e.g. on each Mark6 do something like `ssh -N -L 6379:localhost:6379 <user>@moosh`, enter password and then let process continue in background)
+
+3. The default redis port `6379` for `localhost` on each Mark6 should be forwarded to the redis port on moosh (e.g. on each Mark6 do something like `ssh -N -L 6379:localhost:6379 <user>@moosh`, enter password and then let process continue in background)
 ```
 ssh -N -L 6379:localhost:6379 <user>@moosh
 ^Z
@@ -17,7 +24,7 @@ oper@Mark6-4015:~$ echo -e '*1\r\n$4\r\nPING\r\n' | nc localhost 6379
 +PONG
 ^C
 ```
-3. Python on Mark6 (with root account) should be able to import the `redis` module (e.g. add location of local redis-py build to `PYTHONPATH`)
+4. Python on Mark6 (with root account) should be able to import the `redis` module (e.g. add location of local redis-py build to `PYTHONPATH`)
 ```
 # environment variables on the Mark6
 export PYTHONPATH=/home/oper/ayoung/redis-py/:$PYTHONPATH
@@ -26,22 +33,22 @@ export PATH=/home/oper/ayoung/git/sdbe/software/sgcomm/:$PATH
 export PYTHONPATH=/home/alex/redis-py:$PYTHONPATH
 export PATH=/home/alex/git/sma-wideband/sdbe/software/aphids:$PATH
 ```
-4. `sgtx` and `sgrx` should be on the `PATH` on the Mark6s (e.g. `export PATH=/<path>/<to>/<sgcomm>/<build>:$PATH`)
+5. `sgtx` and `sgrx` should be on the `PATH` on the Mark6s (e.g. `export PATH=/<path>/<to>/<sgcomm>/<build>:$PATH`)
 ```
 # notice that Mark6-4015 (data reading server) only needs sgtx and Mark6-4016 (data writing server) needs sgrx
 which sgtx
 which sgrx
 ```
-5. The library `libscatgat.so` should be accessible at run-time on Mark6s (e.g. as root, copy it from scatter-gather build to `/usr/local/lib` and then run `ldconfig`)
+6. The library `libscatgat.so` should be accessible at run-time on Mark6s (e.g. as root, copy it from scatter-gather build to `/usr/local/lib` and then run `ldconfig`)
 ```
 ldd `which sgrx`
         libscatgat.so => /usr/local/lib/libscatgat.so (0x00007fedeaa56000)
 ```
-6. The location of the script `aphids_start.py` should be on the `PATH` on moosh (e.g. `export PATH=/<path>/<to>/<aphids>:$PATH`)
+7. The location of the script `aphids_start.py` should be on the `PATH` on moosh (e.g. `export PATH=/<path>/<to>/<aphids>:$PATH`)
 ```
 which aphids_start.py
 ```
-7. The library `aphids.so` should be accessible at run-time on moosh (e.g. as root, copy it from aphids build to `/usr/local/lib` and then run `ldconfig')
+8. The library `aphids.so` should be accessible at run-time on moosh (e.g. as root, copy it from aphids build to `/usr/local/lib` and then run `ldconfig')
 ```
 # The way this was set up on hamster is that the ctrl_*.py scripts were in this directory, as was the library
 cd /home/alex/git/sma-wideband/sdbe/software/aphids
@@ -52,12 +59,12 @@ ls aphids.so
 cd /home/alex/git/sma-wideband/sdbe/software/scripting
 cp ../aphids/aphids.so .
 ```
-8. Disks with raw SDBE data should be loaded and mounted on the transmitting Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
+9. Disks with raw SDBE data should be loaded and mounted on the transmitting Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
 ```
 # on Mark6-4015
 grep /mnt/disks /proc/mounts | wc -l  # should be 64
 ```
-9. Writeable disks should be loaded and mounted on the receiving Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
+10. Writeable disks should be loaded and mounted on the receiving Mark6. (Check this by listing the contents of `/mnt/disks/1/0/data`.)
 ```
 # on Mark6-4016
 grep /mnt/disks /proc/mounts | wc -l  # should be 64
