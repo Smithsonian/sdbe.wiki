@@ -1,5 +1,68 @@
 **Note:** "moosh" in the following means whatever GPU server is used to run APHIDS
 # Running APHIDS using automation scripts
+
+
+## Mark6C Configuration
+
+1. If the Mark6Cs are powered off, turn them on according to the following instructions:
+
+(1) key off the 4 disks of each Mark6C (turn the 4 keys above the disks to be vertical).
+(2) Press the 4 buttons close to the disks on the front panel of each Mark6c. When the button is pressed, stay for a while before releasing it.
+(3) Key on the 4 disks of each Mark6C (turn the 4 keys above the disks to be horizontal). When all of the "Ready" lights above the disks stop blinking and stay on,, the disks are unlocked.
+
+2. Mount the disk array
+
+Login each Mark6C with `oper` account. Input following commands. 
+
+(1) `cd obs`
+
+(2) `cd Oct2018/`
+
+(3) `cat Mk6-status.cmd | da-client`
+
+This command will check the status of the 4 disk arrays. If the output information is as follows:
+
+Host: 127.0.0.1 port: 14242
+>> <<  !mstat?0:0:-:1:-:0:0:-:0:unknown:null:unk;
+>> <<  !mstat?0:0:-:2:-:0:0:-:0:unknown:null:unk;
+>> <<  !mstat?0:0:-:3:-:0:0:-:0:unknown:null:unk;
+>> <<  !mstat?0:0:-:4:-:0:0:-:0:unknown:null:unk;
+>> <<  !input_stream?0:0;
+>> >> 
+
+Input command `cat Mk6-status.cmd | da-client`  again. The output information should be as follows:
+
+Host: 127.0.0.1 port: 14242
+>> <<  !mstat?0:0:1234:1:EHT%0065/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;
+>> <<  !mstat?0:0:1234:2:BHC%0110/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;
+>> <<  !mstat?0:0:1234:3:BHC%0111/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;
+>> <<  !mstat?0:0:1234:4:BHC%0112/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;
+>> <<  !input_stream?0:0;
+>> >> 
+
+(4) `cat Mk6-mount.cmd | da-client`
+
+This command will mount the 4 disk arrays. Wait for a while, the output information should be:
+
+Host: 127.0.0.1 port: 14242
+>> <<  !group=0:0:1234;
+>> 
+
+(5) `cat Mk6-status.cmd | da-client`
+
+Check the the status of the 4 disk arrays again, the output information should be:
+
+Host: 127.0.0.1 port: 14242
+>> <<  !mstat?0:0:1234:1:EHT%0065/64008/4/8:8:8:17958:64008:closed:unprotected:sg;
+>> <<  !mstat?0:0:1234:2:BHC%0110/64008/4/8:8:8:17966:64008:closed:unprotected:sg;
+>> <<  !mstat?0:0:1234:3:BHC%0111/64008/4/8:8:8:17957:64008:closed:unprotected:sg;
+>> <<  !mstat?0:0:1234:4:BHC%0112/64008/4/8:8:8:17960:64008:closed:unprotected:sg;
+>> <<  !input_stream?0:0;
+>> >> 
+
+This means the mount is successful.
+
+
 ## Setup / requirements
 
 
