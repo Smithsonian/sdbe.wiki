@@ -2,7 +2,7 @@
 # Running APHIDS using automation scripts
 
 
-## Mark6C Configuration
+## Mark6 Configuration
 
 1. If the Mark6s are powered off, turn them on according to the following instructions:
 
