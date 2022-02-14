@@ -40,33 +40,47 @@ This command will check the status of the 4 disk arrays. If the output informati
 
 Input command `cat Mk6-status.cmd | da-client`  again. The output information should be as follows:
 
-Host: 127.0.0.1 port: 14242
->> <<  !mstat?0:0:1234:1:EHT%0065/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;
->> <<  !mstat?0:0:1234:2:BHC%0110/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;
->> <<  !mstat?0:0:1234:3:BHC%0111/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;
->> <<  !mstat?0:0:1234:4:BHC%0112/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;
->> <<  !input_stream?0:0;
->> >> 
+`Host: 127.0.0.1 port: 14242`
+
+`>> <<  !mstat?0:0:1234:1:EHT%0065/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;`
+
+`>> <<  !mstat?0:0:1234:2:BHC%0110/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;`
+
+`>> <<  !mstat?0:0:1234:3:BHC%0111/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;`
+
+`>> <<  !mstat?0:0:1234:4:BHC%0112/64008/4/8:8:8:-:64008:unmounted:unprotected:sg;`
+
+`>> <<  !input_stream?0:0;`
+
+`>> >> `
 
 (4) `cat Mk6-mount.cmd | da-client`
 
 This command will mount the 4 disk arrays. Wait for a while, the output information should be:
 
-Host: 127.0.0.1 port: 14242
->> <<  !group=0:0:1234;
->> 
+`Host: 127.0.0.1 port: 14242`
+
+`>> <<  !group=0:0:1234;`
+
+`>> `
 
 (5) `cat Mk6-status.cmd | da-client`
 
 Check the the status of the 4 disk arrays again, the output information should be:
 
-Host: 127.0.0.1 port: 14242
->> <<  !mstat?0:0:1234:1:EHT%0065/64008/4/8:8:8:17958:64008:closed:unprotected:sg;
->> <<  !mstat?0:0:1234:2:BHC%0110/64008/4/8:8:8:17966:64008:closed:unprotected:sg;
->> <<  !mstat?0:0:1234:3:BHC%0111/64008/4/8:8:8:17957:64008:closed:unprotected:sg;
->> <<  !mstat?0:0:1234:4:BHC%0112/64008/4/8:8:8:17960:64008:closed:unprotected:sg;
->> <<  !input_stream?0:0;
->> >> 
+`Host: 127.0.0.1 port: 14242`
+
+`>> <<  !mstat?0:0:1234:1:EHT%0065/64008/4/8:8:8:17958:64008:closed:unprotected:sg;`
+
+`>> <<  !mstat?0:0:1234:2:BHC%0110/64008/4/8:8:8:17966:64008:closed:unprotected:sg;`
+
+`>> <<  !mstat?0:0:1234:3:BHC%0111/64008/4/8:8:8:17957:64008:closed:unprotected:sg;`
+
+`>> <<  !mstat?0:0:1234:4:BHC%0112/64008/4/8:8:8:17960:64008:closed:unprotected:sg;`
+
+`>> <<  !input_stream?0:0;`
+
+`>> >> `
 
 This means the mount is successful.
 
