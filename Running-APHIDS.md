@@ -4,15 +4,15 @@
 
 ## Mark6C Configuration
 
-1. If the Mark6Cs are powered off, turn them on according to the following instructions:
+1. If the Mark6s are powered off, turn them on according to the following instructions:
 
-(1) key off the 4 disks of each Mark6C (turn the 4 keys above the disks to be vertical).
-(2) Press the 4 buttons close to the disks on the front panel of each Mark6c. When the button is pressed, stay for a while before releasing it.
-(3) Key on the 4 disks of each Mark6C (turn the 4 keys above the disks to be horizontal). When all of the "Ready" lights above the disks stop blinking and stay on,, the disks are unlocked.
+(1) key off the 4 disks of each Mark6 (turn the 4 keys above the disks to be vertical).
+(2) Press the 4 buttons close to the disks on the front panel of each Mark6. When the button is pressed, stay for a while before releasing it.
+(3) Key on the 4 disks of each Mark6 (turn the 4 keys above the disks to be horizontal). When all of the "Ready" lights above the disks stop blinking and stay on, the disks are unlocked.
 
 2. Mount the disk array
 
-Login each Mark6C with `oper` account. Input following commands. 
+Login each Mark6 with `oper` account. Input following commands. 
 
 (1) `cd obs`
 
