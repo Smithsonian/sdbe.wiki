@@ -25,11 +25,17 @@ Login each Mark6 with `oper` account. Input following commands.
 This command will check the status of the 4 disk arrays. If the output information is as follows:
 
 `Host: 127.0.0.1 port: 14242`
+
 `>> <<  !mstat?0:0:-:1:-:0:0:-:0:unknown:null:unk;`
+
 `>> <<  !mstat?0:0:-:2:-:0:0:-:0:unknown:null:unk;`
+
 `>> <<  !mstat?0:0:-:3:-:0:0:-:0:unknown:null:unk;`
+
 `>> <<  !mstat?0:0:-:4:-:0:0:-:0:unknown:null:unk;`
+
 `>> <<  !input_stream?0:0;`
+
 `>> >> `
 
 Input command `cat Mk6-status.cmd | da-client`  again. The output information should be as follows:
