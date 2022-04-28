@@ -173,7 +173,7 @@ python ctrl_aphids.py -q 1
 3. Run `python ctrl_tx.py filter1 filter? filter*` on reading Mark6, that is, the Mark6 with disks that have the raw data recorded during the observation. The optional filter arguments limits the scan names to be processed to the union of those that match searches similar to `ls /mnt/disks/1/0/data/<filterx>` done for each filter argument.
 ```
 cd /home/oper/ayoung/git/sdbe/software/scripting/
-python ctrl_rx.py 'e22j26*'  # this is using a shell glob to get all of the scans on this day in 2022
+python ctrl_tx.py 'e22j26*'  # this is using a shell glob to get all of the scans on this day in 2022
 # logfiles are written into the current directory
 ```
 4. Watch the logfiles
