@@ -38,10 +38,11 @@ This command will check the status of the 4 disk arrays. If the output informati
 
 `>> >> `
 
-Restart cplane with
+(4) Restart cplane with
+
 sudo /etc/init.d/cplane restart`
 
-Input command `cat Mk6-status.cmd | da-client`  again. The output information should be as follows:
+(5) Input command `cat Mk6-status.cmd | da-client`  again. The output information should be as follows:
 
 `Host: 127.0.0.1 port: 14242`
 
@@ -57,7 +58,7 @@ Input command `cat Mk6-status.cmd | da-client`  again. The output information sh
 
 `>> >> `
 
-(4) `cat Mk6-mount.cmd | da-client`
+(6) `cat Mk6-mount.cmd | da-client`
 
 This command will mount the 4 disk arrays. Wait for a while, the output information should be:
 
