@@ -40,7 +40,7 @@ This command will check the status of the 4 disk arrays. If the output informati
 
 (4) Restart cplane with
 
-sudo /etc/init.d/cplane restart`
+`sudo /etc/init.d/cplane restart`
 
 (5) Input command `cat Mk6-status.cmd | da-client`  again. The output information should be as follows:
 
