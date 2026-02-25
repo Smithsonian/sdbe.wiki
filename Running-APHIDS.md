@@ -38,6 +38,9 @@ This command will check the status of the 4 disk arrays. If the output informati
 
 `>> >> `
 
+Restart cplane with
+sudo /etc/init.d/cplane restart`
+
 Input command `cat Mk6-status.cmd | da-client`  again. The output information should be as follows:
 
 `Host: 127.0.0.1 port: 14242`
